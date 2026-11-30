@@ -1,26 +1,23 @@
 skill,count
 machine learning,37
-sql,28
+sql,27
 r,21
-etl,14
-statistics,13
-aws,12
-agile,11
-snowflake,5
-communication,5
-python,5
-azure,4
-data visualization,4
-tableau,3
+aws,13
+etl,12
+statistics,12
+python,7
+agile,6
+data visualization,6
+communication,6
+azure,5
+snowflake,4
+gcp,3
 power bi,3
-gcp,2
+looker,2
 a/b testing,2
-spark,1
-hadoop,1
-excel,1
+qlik,1
 deep learning,1
-stakeholder management,1
-looker,1
+tableau,1
 pandas,1
 numpy,1
 scikit-learn,1
