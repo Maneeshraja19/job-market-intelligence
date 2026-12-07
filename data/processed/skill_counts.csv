@@ -1,25 +1,25 @@
 skill,count
 machine learning,108
-data visualization,78
-etl,66
-power bi,40
-tableau,35
-sql,33
-python,10
-r,9
-communication,6
-excel,4
-snowflake,4
-agile,4
-aws,3
-statistics,2
-scrum,2
+data visualization,83
+etl,46
+power bi,31
+tableau,27
+sql,11
+communication,7
+python,6
+agile,6
+excel,3
+pandas,2
+qlik,2
 spark,2
-nlp,1
+numpy,2
+nlp,2
+statistics,2
+snowflake,2
 deep learning,1
-numpy,1
-pandas,1
-java,1
+r,1
 looker,1
-azure,1
-google cloud,1
+scikit-learn,1
+tensorflow,1
+pytorch,1
+aws,1
