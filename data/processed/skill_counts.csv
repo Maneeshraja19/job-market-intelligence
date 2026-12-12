@@ -1,30 +1,29 @@
 skill,count
-machine learning,157
-power bi,97
-tableau,94
+machine learning,156
 data visualization,68
-etl,66
-sql,39
-python,28
-agile,24
-communication,12
-azure,12
-aws,11
-snowflake,10
+power bi,64
+etl,63
+tableau,59
+sql,34
+python,25
+agile,23
+azure,13
+communication,10
+snowflake,9
 r,9
+aws,9
 spark,8
-data warehousing,5
-excel,4
 scrum,4
+data warehousing,4
 stakeholder management,4
+excel,3
 airflow,3
-kafka,2
+mysql,2
 google cloud,2
-looker,1
+kafka,2
 deep learning,1
 statistics,1
+looker,1
 java,1
-mysql,1
 postgresql,1
 redshift,1
-a/b testing,1
