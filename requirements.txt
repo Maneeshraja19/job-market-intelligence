@@ -1,9 +1,5 @@
-requests
+streamlit
 pandas
 numpy
 scikit-learn
-spacy
-streamlit
-python-dotenv
-sentence-transformers
 joblib
