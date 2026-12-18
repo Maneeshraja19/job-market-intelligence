@@ -1,6 +1,9 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import ast
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.preprocessing import MultiLabelBinarizer
 from datetime import datetime, timezone, timedelta
 
 # ── Page config ──
@@ -26,13 +29,28 @@ def load_salary_by_skill():
     return pd.read_csv('data/processed/salary_by_skill.csv')
 
 @st.cache_resource
-def load_model():
-    return joblib.load('models/salary_model.pkl')
+def train_model():
+    data = pd.read_csv('data/processed/job_postings_with_skills.csv')
+    data['extracted_skills'] = data['extracted_skills'].apply(ast.literal_eval)
+    data = data.dropna(subset=['salary_min']).copy()
+
+    mlb = MultiLabelBinarizer()
+    skills = pd.DataFrame(
+        mlb.fit_transform(data['extracted_skills']),
+        columns=mlb.classes_, index=data.index
+    )
+    roles = pd.get_dummies(data['search_keyword'], prefix='role').astype(int)
+    X = pd.concat([skills, roles], axis=1)
+    y = data['salary_min']
+
+    rf = RandomForestRegressor(n_estimators=100, random_state=42)
+    rf.fit(X, y)
+    return rf
 
 df = load_data()
 skills_by_role_df = load_skills_by_role()
 salary_by_skill_df = load_salary_by_skill()
-model = load_model()
+model = train_model()
 
 # ── Sidebar navigation ──
 st.sidebar.title("📊 Navigation")
@@ -139,8 +157,7 @@ elif page == "Salary Predictor":
 
         prediction = model.predict(input_data)[0]
         st.success(f"Estimated Salary: **${prediction:,.0f}**")
-        st.caption(f"Model performance: R² = 0.407, MAE ≈ $22,816 (Random Forest, trained on {len(df)} postings)")
-
+        st.caption("Reference performance from the original held-out test: R² = 0.407, MAE ≈ $22,816 (Random Forest). The model retrains on the latest data each time the app restarts.")
 # ══════════════════════════════════════
 # PAGE 4: BROWSE JOBS
 # ══════════════════════════════════════
